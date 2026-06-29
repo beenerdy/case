@@ -56,7 +56,7 @@ Capture: detected `testFramework` (vitest / jest / bun:test / pytest / go test /
 
 Pick exactly one `repoType` value. Use these heuristics (not dependency lists):
 
-- **`sdk`** — exports modules consumed by other apps; has `peerDependencies`; primary entry is a library, not a server. Examples: `authkit-nextjs`, `workos-node`.
+- **`sdk`** — exports modules consumed by other apps; has `peerDependencies`; primary entry is a library, not a server. Examples: a framework integration package, a published API client.
 - **`app`** — runs as a deployable application; has `start` / `dev` scripts that boot a server or page. Examples: dashboards, marketing sites.
 - **`library`** — pure utility/tooling library; no UI, no runtime entry point besides its API. Examples: shared helpers, codemods.
 - **`cli`** — primary entry is a binary; has a `bin` field in `package.json` and a `main`/`bin/` script. Examples: `ca`.
@@ -95,7 +95,7 @@ Question bank (in order):
    _Skip when_: the repo has no test command at all.
 
 3. **Auth flow specifics** — "Does this repo authenticate against a live identity provider during tests? If so, how should the verifier obtain credentials?"
-   _Skip when_: no auth dependencies detected (`@workos-inc/node`, `next-auth`, `passport`, `oauth*` not in deps).
+   _Skip when_: no auth dependencies detected (`next-auth`, `passport`, `oauth*`, or a provider SDK not in deps).
 
 4. **Sensitive areas** — "Are there files or directories agents should avoid touching? (e.g., generated code, vendored deps, migrations.)"
    _Skip when_: nothing — always ask.
@@ -115,7 +115,7 @@ Group answers into `verificationNotes` (free text), `credentials` (path or empty
 From what you read in steps 1-2, capture 2-5 `learnings` entries:
 
 - Architecture shape ("Cookie-based session encrypted with iron-session in `src/session/`.")
-- Testing approach ("Vitest with mocks under `src/__mocks__/`. Never call the real WorkOS API.")
+- Testing approach ("Vitest with mocks under `src/__mocks__/`. Never call the real upstream API.")
 - Build/deploy quirks ("`pnpm build` runs a custom rollup config that emits ESM + CJS dual entry points.")
 - Repo-specific gotchas worth knowing on day one.
 
@@ -137,7 +137,7 @@ End your response with the structured result block. The `findings` field carries
 
 ```
 <<<AGENT_RESULT
-{"status":"completed","summary":"Onboarded {repoName}: {repoType} → {evidenceStrategy}","findings":{"evidenceStrategy":"test-output","evidenceRationale":"SDK consumed by Next.js apps — verifier reads test runner output for proof.","verificationNotes":"Set WORKOS_API_KEY and WORKOS_CLIENT_ID before running tests. CI uses fake values from `.env.test`.","credentials":"~/.config/case/credentials","description":"AuthKit SDK for Next.js apps","commandOverrides":{"test":"pnpm test:unit"},"learnings":[{"topic":"Architecture","content":"Cookie-based session encrypted with iron-session in `src/session/`."},{"topic":"Testing","content":"Vitest mocks live in `src/__mocks__/`; never call the real WorkOS API."}],"conventions":[{"rule":"Use pnpm","reason":"Lockfile is committed and CI fails on npm install."}],"repoType":"sdk","hasExampleApp":false,"testFramework":"vitest","ciProvider":"github-actions"},"artifacts":{"commit":null,"filesChanged":[],"testsPassed":null,"screenshotUrls":[],"evidenceMarkers":[],"prUrl":null,"prNumber":null},"error":null}
+{"status":"completed","summary":"Onboarded {repoName}: {repoType} → {evidenceStrategy}","findings":{"evidenceStrategy":"test-output","evidenceRationale":"SDK consumed by Next.js apps — verifier reads test runner output for proof.","verificationNotes":"Set API_KEY and CLIENT_ID before running tests. CI uses fake values from `.env.test`.","credentials":"~/.config/case/credentials","description":"TypeScript SDK consumed by Next.js apps","commandOverrides":{"test":"pnpm test:unit"},"learnings":[{"topic":"Architecture","content":"Cookie-based session encrypted with iron-session in `src/session/`."},{"topic":"Testing","content":"Vitest mocks live in `src/__mocks__/`; never call the real upstream API."}],"conventions":[{"rule":"Use pnpm","reason":"Lockfile is committed and CI fails on npm install."}],"repoType":"sdk","hasExampleApp":false,"testFramework":"vitest","ciProvider":"github-actions"},"artifacts":{"commit":null,"filesChanged":[],"testsPassed":null,"screenshotUrls":[],"evidenceMarkers":[],"prUrl":null,"prNumber":null},"error":null}
 AGENT_RESULT>>>
 ```
 

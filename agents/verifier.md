@@ -192,7 +192,7 @@ If the implementer added a new export, alias, or API:
    ```bash
    playwright-cli screenshot --filename=before.png
    ```
-10. **If the app requires authentication**, follow the AuthKit login flow (see 3c below)
+10. **If the app requires authentication**, follow the hosted login flow (see 3c below)
 11. **Reproduce the exact scenario from the issue.** You MUST interact with specific elements — click buttons, fill forms, trigger the behavior described in the issue. Taking a screenshot of a landing page is NOT verification.
     - For a bug fix: trigger the conditions that caused the bug, verify the error no longer occurs
     - For a feature: exercise the new capability — navigate to the relevant page, interact with the new UI, confirm the expected behavior
@@ -210,9 +210,9 @@ If the implementer added a new export, alias, or API:
 
 If you can't answer "yes" to all three, **stop and report the task needs clarification** rather than producing fake evidence.
 
-**3c. AuthKit Login Flow — when the app requires authentication:**
+**3c. Hosted Login Flow — when the app requires authentication:**
 
-Most AuthKit example apps redirect to the WorkOS hosted login page. Follow this concrete procedure:
+Many apps redirect to a hosted login page on a separate origin. Follow this concrete procedure:
 
 1. Navigate to the app — it will likely show a "Sign in" button or redirect to login
    ```bash
@@ -222,7 +222,7 @@ Most AuthKit example apps redirect to the WorkOS hosted login page. Follow this 
    ```bash
    playwright-cli click <sign-in-ref>
    ```
-3. You'll be redirected to the AuthKit hosted login page (URL contains `authkit.app` or similar). Take a snapshot to find the email input:
+3. You'll be redirected to the hosted login page (a different origin from the app). Take a snapshot to find the email input:
    ```bash
    playwright-cli snapshot  # find the email input ref
    ```
