@@ -39,19 +39,13 @@ The CLI repo (`../cli/main`) uses [release-please](https://github.com/googleapis
 - `bump-minor-pre-major: true` (pre-1.0, features bump minor)
 - Changelog auto-generated from conventional commit messages
 
-Other repos (`authkit-session`, `authkit-tanstack-start`) use manual versioning but still follow conventional commits for changelog consistency.
+Repos without release automation use manual versioning but still follow conventional commits for changelog consistency.
 
 ## Scopes
 
-Scopes are optional but useful for multi-concern repos:
-
-| Repo                   | Common scopes                                  |
-| ---------------------- | ---------------------------------------------- |
-| cli                    | `(main)` (release-please tag), framework names |
-| authkit-nextjs         | `(deps)` for dependency updates                |
-| authkit-tanstack-start | `(deps)`, `(readme)`                           |
-| authkit-session        | none observed                                  |
-| skills                 | none observed                                  |
+Scopes are optional but useful for multi-concern repos. Common examples:
+`(deps)` for dependency updates, `(readme)` for docs changes, or a package or
+area name in a monorepo. Keep scopes short and consistent within a repo.
 
 ## Examples from Repo History
 

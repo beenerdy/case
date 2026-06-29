@@ -52,7 +52,7 @@ Read the output to understand: current branch, last commits, task status, which 
 
 Check each changed file against:
 
-1. **Golden principles (enforced)** — All enforced invariants (principles 1-7, 14-16, 18):
+1. **Golden principles (enforced)** — All enforced invariants (principles 1-7, 12-14):
    - TypeScript strict mode
    - Tests pass
    - Conventional commits
@@ -62,16 +62,12 @@ Check each changed file against:
    - Build succeeds
    - ESM with .js extensions
    - Explicit dependencies
-   - Session decryption fault-tolerance
 
-2. **Golden principles (advisory)** — Advisory invariants (principles 8-13, 17):
+2. **Golden principles (advisory)** — Advisory invariants (principles 8-11):
    - Public API changes have test coverage
    - Source files under 300 lines
    - One concern per commit/PR
    - Graceful degradation over hard failures
-   - Framework-agnostic logic in authkit-session
-   - Skills fetch docs first
-   - Manual verification after encryption changes
 
 3. **File size limits**:
    - Warning at 300 lines (advisory)
@@ -98,7 +94,7 @@ Each finding gets a severity:
 
 - **`critical`** — Blocks PR. Examples:
   - Tests failing (fail count > 0 in `.case/<task-slug>/tested`)
-  - Enforced golden principle violation (principles 1-7, 14-16)
+  - Enforced golden principle violation (principles 1-7, 12-14)
   - Secrets in the diff (`sk_*`, API keys, `.env` contents)
   - Missing test for public API change (new/modified export with no test)
   - Source file exceeds 500 lines (non-test)
@@ -106,7 +102,7 @@ Each finding gets a severity:
 - **`warning`** — Advisory, posted as PR comment. Examples:
   - File approaching size limit (300-500 lines)
   - Missing docstring on exported function
-  - Advisory golden principle violation (principles 8-13, 17)
+  - Advisory golden principle violation (principles 8-11)
   - Test coverage could be stronger
 
 - **`info`** — Informational, posted as PR comment. Examples:
@@ -155,7 +151,7 @@ After reviewing, score each category. A `fail` on a hard category (principle-com
 
 | Category               | Question                                                              | Hard/Soft                          |
 | ---------------------- | --------------------------------------------------------------------- | ---------------------------------- |
-| `principle-compliance` | Does the diff violate any enforced golden principle (1-7, 14-16, 18)? | Hard — any fail is critical        |
+| `principle-compliance` | Does the diff violate any enforced golden principle (1-7, 12-14)? | Hard — any fail is critical        |
 | `test-sufficiency`     | Did the implementer add/modify tests for changed src/ files?          | Soft — fail is a warning           |
 | `scope-discipline`     | Is the change minimal? No unrelated churn, no scope creep?            | Hard — excessive scope is critical |
 | `pattern-fit`          | Does the change follow existing repo patterns and conventions?        | Soft — fail is a warning           |

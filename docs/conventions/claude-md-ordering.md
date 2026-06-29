@@ -10,7 +10,7 @@ Structure CLAUDE.md files in target repos with sections in this order, from most
 
 | Order | Section                    | Stability     | Example Content                                                     |
 | ----- | -------------------------- | ------------- | ------------------------------------------------------------------- |
-| 1     | Identity & Purpose         | Very stable   | "This is authkit-nextjs, a Next.js integration for WorkOS AuthKit." |
+| 1     | Identity & Purpose         | Very stable   | "This is acme-sdk, a TypeScript client for the Acme API."           |
 | 2     | Rules & Conventions        | Stable        | Commit format, coding standards, import conventions                 |
 | 3     | Architecture               | Stable        | Module structure, key abstractions, data flow                       |
 | 4     | Commands                   | Mostly stable | Build, test, lint, typecheck commands                               |
