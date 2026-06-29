@@ -5,13 +5,13 @@ Tasks are markdown files that define work for agents. New runtime task files liv
 ## Naming Convention
 
 - **Single-repo**: `{repo}-{n}-{slug}.md`
-  - `cli-1-add-widgets-command.md`
-  - `authkit-nextjs-2-fix-session-refresh.md`
+  - `api-1-add-retries.md`
+  - `web-2-fix-login-redirect.md`
 - **Cross-repo**: `x-{n}-{slug}.md`
   - `x-1-update-readme-badges.md`
   - `x-3-add-changelog-entry.md`
 
-Numbers are sequential per prefix: `cli-1`, `cli-2`, `authkit-nextjs-1`, `x-1`, etc.
+Numbers are sequential per prefix: `api-1`, `api-2`, `web-1`, `x-1`, etc.
 
 ## Required Sections
 
@@ -48,8 +48,8 @@ Legacy in-repo harness tasks without a `.task.json` companion still use the old 
 Every new task has a `.task.json` companion alongside the `.md` file. Same filename stem:
 
 ```
-.case/tasks/active/authkit-nextjs-1-issue-53.md         # human-readable
-.case/tasks/active/authkit-nextjs-1-issue-53.task.json   # machine-touched
+.case/tasks/active/web-1-issue-53.md         # human-readable
+.case/tasks/active/web-1-issue-53.task.json   # machine-touched
 ```
 
 The JSON file stores structured metadata that agents and CLI commands update programmatically. Schema: `tasks/task.schema.json`.
@@ -126,51 +126,49 @@ Every task file has a `## Progress Log` section at the end. Agents append entrie
 ### Implementer — 2026-03-08T10:35:00Z
 
 - Root cause: hardcoded cookie name
-- Fix: use WORKOS_COOKIE_NAME env var
+- Fix: read the cookie name from config instead of hardcoding it
 - Tests: 4 passing, committed abc123
 ```
 
 ## Example
 
 ```markdown
-> **Mission**: Add `orgs list` CLI command so users can list organizations from the terminal
-> **Repo**: ../cli/main
-> **Done when**: `workos orgs list` outputs organizations in human-readable and JSON formats
+> **Mission**: Fix login redirect so users land on the page they requested
+> **Repo**: {repo-path}
+> **Done when**: signing in from a deep link returns the user to that link
 
-# Add `workos orgs list` command
+# Fix login redirect drops the return path
 
 ## Objective
 
-Add an `orgs list` subcommand to the CLI that lists organizations
-in the current WorkOS environment.
+After signing in, users are always sent to the home page instead of the
+page they originally requested.
 
 ## Target Repos
 
-- ../cli/main
+- {repo-path}
 
 ## Playbook
 
-docs/playbooks/add-cli-command.md
+docs/playbooks/fix-bug.md
 
 ## Context
 
-API endpoint: GET /organizations
-See: https://workos.com/docs/reference/organization/list
+Issue: #53. The return-path query param is parsed but never used after the
+auth callback.
 
 ## Acceptance Criteria
 
-- [ ] `workos orgs list` outputs organizations in human-readable format
-- [ ] `workos orgs list --json` outputs valid JSON
+- [ ] Signing in from a deep link returns the user to that link
+- [ ] A regression test covers the return-path behavior
 - [ ] Tests pass
 - [ ] Types check
 
 ## Checklist
 
-- [ ] Read playbook and CLI architecture doc
-- [ ] Create src/commands/organization.ts
-- [ ] Create src/commands/organization.spec.ts
-- [ ] Register in src/bin.ts
-- [ ] Update src/utils/help-json.ts
+- [ ] Read playbook (docs/playbooks/fix-bug.md)
+- [ ] Write a failing test reproducing the dropped return path
+- [ ] Fix the root cause
 - [ ] Run pnpm test && pnpm typecheck
 - [ ] Open PR with conventional commit message
 

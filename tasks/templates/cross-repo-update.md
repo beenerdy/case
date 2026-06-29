@@ -12,11 +12,8 @@
 
 {List all affected repos. Check projects.json to ensure none are missed.}
 
-- ../cli/main
-- ../skills
-- ../authkit-session
-- ../authkit-tanstack-start
-- ../authkit-nextjs
+- {repo-path-1}
+- {repo-path-2}
 
 ## Playbook
 
@@ -26,7 +23,7 @@ docs/playbooks/cross-repo-update.md
 
 {Why this change is needed. Link to discussion, issue, or upstream change that drives it.}
 
-Dependency order (if applicable): {e.g., authkit-session first, then framework packages, then cli}
+Dependency order (if applicable): {e.g., upstream package first, then its consumers}
 
 ## Acceptance Criteria
 

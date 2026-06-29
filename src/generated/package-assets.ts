@@ -27,11 +27,10 @@ import asset23 from '../../docs/golden-principles.md' with { type: 'text' };
 import asset24 from '../../docs/learnings/README.md' with { type: 'text' };
 import asset25 from '../../docs/philosophy.md' with { type: 'text' };
 import asset26 from '../../docs/playbooks/README.md' with { type: 'text' };
-import asset27 from '../../docs/playbooks/add-cli-command.md' with { type: 'text' };
-import asset28 from '../../docs/playbooks/add-feature.md' with { type: 'text' };
-import asset29 from '../../docs/playbooks/cross-repo-update.md' with { type: 'text' };
-import asset30 from '../../docs/playbooks/fix-bug.md' with { type: 'text' };
-import asset31 from '../../docs/proposed-amendments/README.md' with { type: 'text' };
+import asset27 from '../../docs/playbooks/add-feature.md' with { type: 'text' };
+import asset28 from '../../docs/playbooks/cross-repo-update.md' with { type: 'text' };
+import asset29 from '../../docs/playbooks/fix-bug.md' with { type: 'text' };
+import asset30 from '../../docs/proposed-amendments/README.md' with { type: 'text' };
 
 export const embeddedPackageAssets: Record<string, string> = {
   'agents/closer.md': asset0,
@@ -61,9 +60,8 @@ export const embeddedPackageAssets: Record<string, string> = {
   'docs/learnings/README.md': asset24,
   'docs/philosophy.md': asset25,
   'docs/playbooks/README.md': asset26,
-  'docs/playbooks/add-cli-command.md': asset27,
-  'docs/playbooks/add-feature.md': asset28,
-  'docs/playbooks/cross-repo-update.md': asset29,
-  'docs/playbooks/fix-bug.md': asset30,
-  'docs/proposed-amendments/README.md': asset31,
+  'docs/playbooks/add-feature.md': asset27,
+  'docs/playbooks/cross-repo-update.md': asset28,
+  'docs/playbooks/fix-bug.md': asset29,
+  'docs/proposed-amendments/README.md': asset30,
 };

@@ -1,15 +1,14 @@
 # Playbooks
 
-Step-by-step guides for recurring operations across WorkOS OSS repos. Each playbook is designed to be executed by an agent given a corresponding task template.
+Step-by-step guides for recurring operations across target repos. Each playbook is designed to be executed by an agent given a corresponding task template.
 
 ## Index
 
-| Playbook                                          | Use When                                           | Task Template                          |
-| ------------------------------------------------- | -------------------------------------------------- | -------------------------------------- |
-| [Add CLI Command](add-cli-command.md)             | Adding a new resource command to a CLI repo        | `tasks/templates/cli-command.md`       |
-| [Add a Feature](add-feature.md)                   | Adding a new feature to any target repo            | —                                      |
-| [Fix a Bug](fix-bug.md)                           | Triaging and fixing a bug in any target repo       | `tasks/templates/bug-fix.md`           |
-| [Cross-Repo Update](cross-repo-update.md)         | Coordinated changes across multiple repos          | `tasks/templates/cross-repo-update.md` |
+| Playbook                                  | Use When                                     | Task Template                          |
+| ----------------------------------------- | -------------------------------------------- | -------------------------------------- |
+| [Add a Feature](add-feature.md)           | Adding a new feature to any target repo      | —                                      |
+| [Fix a Bug](fix-bug.md)                   | Triaging and fixing a bug in any target repo | `tasks/templates/bug-fix.md`           |
+| [Cross-Repo Update](cross-repo-update.md) | Coordinated changes across multiple repos    | `tasks/templates/cross-repo-update.md` |
 
 ## How Playbooks Work
 

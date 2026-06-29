@@ -1,13 +1,13 @@
 # Playbook: Cross-Repo Update
 
-> For coordinated changes across multiple WorkOS OSS repos.
+> For coordinated changes across multiple repos.
 > Repo list: configured `projects.json` (`~/.config/case/projects.json` for portable binary installs, or the case checkout during local development).
 
 ## When to Use
 
 - Updating a shared convention across all repos (e.g., badge format, CI config).
 - Bumping a dependency version in multiple repos.
-- Propagating a breaking change from `authkit-session` to framework packages.
+- Propagating a breaking change from an upstream package to its consumers.
 - Adding a new standard file to all repos (e.g., AGENTS.md update).
 
 ## Step 1: Define the Change
@@ -16,20 +16,9 @@ Before touching any repo, write down:
 
 1. **What** changes in each repo (be specific -- file paths, content).
 2. **Why** this needs to be coordinated (vs independent changes).
-3. **Which repos** are affected. Check `projects.json`:
-
-| Name                   | Path                        |
-| ---------------------- | --------------------------- |
-| cli                    | `../cli/main`               |
-| skills                 | `../skills`                 |
-| authkit-session        | `../authkit-session`        |
-| authkit-tanstack-start | `../authkit-tanstack-start` |
-| authkit-nextjs         | `../authkit-nextjs`         |
-
-4. **Dependency order** -- if repos depend on each other, changes must merge in order. Typical order:
-   ```
-   authkit-session --> authkit-nextjs, authkit-tanstack-start --> cli
-   ```
+3. **Which repos** are affected. Check `projects.json` for the list and paths.
+4. **Dependency order** -- if repos depend on each other, changes must merge in
+   order (upstream package first, then its consumers).
 
 ## Step 2: Decide Task Strategy
 
@@ -53,16 +42,8 @@ For each affected repo:
 
 1. **Create a branch**: `chore/{slug}` or `feat/{slug}` depending on change type.
 2. **Make the change**.
-3. **Run all checks**:
-
-| Repo                   | Checks                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------- |
-| cli                    | `pnpm test && pnpm typecheck && pnpm lint && pnpm format && pnpm build`                 |
-| skills                 | `pnpm test && pnpm lint && pnpm format`                                                 |
-| authkit-session        | `pnpm test && pnpm run typecheck && pnpm run build && pnpm run format`                  |
-| authkit-tanstack-start | `pnpm test && pnpm run typecheck && pnpm build && pnpm run format`                      |
-| authkit-nextjs         | `pnpm test && pnpm run typecheck && pnpm run lint && pnpm run build && pnpm run format` |
-
+3. **Run all checks** the repo defines in `projects.json` (commonly some subset
+   of `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`, `pnpm build`).
 4. **Open a PR** with a conventional commit message. Reference the cross-repo task or related PRs in the description.
 
 ## Step 5: Cross-Validate Consistency
@@ -78,7 +59,7 @@ After all PRs are open, verify:
 
 If there's a dependency relationship:
 
-1. Merge the upstream repo first (e.g., `authkit-session`).
+1. Merge the upstream repo first.
 2. If the downstream repos depend on a new version, update the dependency and re-run checks.
 3. Merge downstream repos.
 
@@ -96,7 +77,6 @@ If changes are independent (e.g., README updates), merge order doesn't matter.
 ## Common Mistakes
 
 - **Missing a repo**. Always check `projects.json` -- don't rely on memory.
-- **Wrong merge order**. If `authkit-session` has a breaking change, merging a consumer first will break its CI.
+- **Wrong merge order**. If an upstream package has a breaking change, merging a consumer first will break its CI.
 - **Inconsistent changes**. If updating a convention, the exact same rule must apply everywhere.
 - **Bundling unrelated changes**. Each PR should contain only the cross-repo update, nothing else.
-- **Assuming encryption compatibility**. When swapping crypto libraries (e.g. `iron-session` → `iron-webcrypto`), existing sealed data may NOT be decryptable by the new library even when both claim the same format. Always: (1) wrap decryption in try-catch for graceful fallback, (2) test with a cookie created by the OLD library in the example app, (3) unit tests with freshly-sealed data will NOT catch this — they use the same library for both seal and unseal.

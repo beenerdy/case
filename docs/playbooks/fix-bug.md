@@ -17,7 +17,7 @@ If the report is vague, search for related issues or error messages in the codeb
 ## Step 2: Set Up the Target Repo
 
 ```bash
-cd {repo-path}           # e.g., ../cli/main or ../authkit-session
+cd {repo-path}           # from projects.json
 ```
 
 Read the repo's `AGENTS.md` for setup instructions. At minimum:
@@ -42,15 +42,9 @@ pnpm test -- --reporter=verbose {path-to-spec}
 
 If a test isn't feasible (e.g., environment-specific bug), document the reproduction steps in the PR description.
 
-### Where to Look by Repo
-
-| Repo                     | Common bug locations                                                                                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `cli`                    | `src/commands/*.ts` (command logic), `src/lib/*.ts` (core), `src/utils/*.ts` (output/formatting)                        |
-| `authkit-session`        | `src/core/AuthKitCore.ts` (JWT/refresh), `src/core/session/CookieSessionStorage.ts`, `src/service/AuthService.ts`       |
-| `authkit-nextjs`         | `src/middleware.ts`, `src/session.ts`, `src/auth.ts`, `src/authkit-callback-route.ts`                                   |
-| `authkit-tanstack-start` | `src/server/middleware.ts`, `src/server/storage.ts`, `src/server/server-functions.ts`, `src/client/AuthKitProvider.tsx` |
-| `skills`                 | `plugins/workos/skills/*/SKILL.md`, `scripts/eval/scorer.ts`                                                            |
+To find where the bug lives, start from the symptom: grep for the error
+message, the affected command/route, or the wrong output string, then trace
+into the module that produces it.
 
 ## Step 4: Identify Root Cause
 
@@ -58,7 +52,7 @@ Trace from the failing test (or reproduction) back to the source:
 
 1. Find the function producing the wrong output.
 2. Check recent commits to see if this is a regression (`git log --oneline -20 -- {file}`).
-3. Check if the bug exists in related repos (e.g., a session bug might affect both `authkit-nextjs` and `authkit-tanstack-start` if it originates in `authkit-session`).
+3. Check if the bug exists in related repos — a bug in a shared dependency may surface in every repo that consumes it.
 
 ## Step 5: Implement the Fix
 
@@ -72,7 +66,7 @@ Trace from the failing test (or reproduction) back to the source:
 pnpm test                # all tests pass, including your new one
 pnpm build               # build succeeds (includes type checking via tsc)
 pnpm typecheck           # if available as a separate command (check projects.json)
-pnpm lint                # where applicable (cli, authkit-nextjs, skills)
+pnpm lint                # where applicable
 pnpm format              # formatter passes
 ```
 
@@ -94,21 +88,15 @@ Evidence: `.case/<task-slug>/reviewed` marker (created by `ca mark-reviewed` onl
 
 - Branch: `fix/{brief-slug}`
 - Commit: `fix: {description}` (conventional commit)
-- If there's a GitHub issue, reference it: `fix: resolve session refresh race condition (fixes #123)`
+- If there's a GitHub issue, reference it: `fix: resolve refresh race condition (fixes #123)`
 - PR description: explain what was broken, why, and how the fix works.
 - Follow [PR conventions](../conventions/pull-requests.md).
 
-## Cross-Repo Bug Patterns
+## Cross-Repo Bugs
 
-Some bugs span repos. Common patterns:
-
-| Pattern                     | Example                                    | Action                                                  |
-| --------------------------- | ------------------------------------------ | ------------------------------------------------------- |
-| Session logic bug           | Token refresh fails in all frameworks      | Fix in `authkit-session`, verify in framework repos     |
-| SDK type mismatch           | CLI breaks after `@workos-inc/node` update | Fix in `cli`, check if other repos import the same type |
-| Skill produces wrong output | Agent generates bad code from skill        | Fix the SKILL.md or topic file, re-run eval             |
-
-If the bug originates in a shared dependency (`authkit-session`), you may need to open PRs in multiple repos. Use the [cross-repo update playbook](cross-repo-update.md) for coordination.
+If the bug originates in a shared dependency, you may need to open PRs in
+multiple repos. Fix it in the upstream repo first, then verify the consumers.
+Use the [cross-repo update playbook](cross-repo-update.md) for coordination.
 
 ## Verification Checklist
 
@@ -126,7 +114,5 @@ If the bug originates in a shared dependency (`authkit-session`), you may need t
 
 - **Fixing the symptom**. If a function returns wrong data, don't patch the caller -- fix the function.
 - **Skipping the test**. Every bug fix should add a test that would have caught the bug.
-- **Not checking related repos**. Session bugs often exist in multiple AuthKit packages.
+- **Not checking related repos**. Bugs in a shared dependency often surface in every consumer.
 - **Bundling refactors with fixes**. Keep the fix commit separate from any cleanup.
-- **Calling redirect() in server actions to external URLs**. Next.js server actions run via fetch -- `redirect()` causes the browser to follow the HTTP redirect cross-origin, triggering CORS errors. Return the URL and let the client redirect via `window.location.href`.
-- **Forgetting async redirect guards**. `window.location.href = url` does not stop JS execution. If a `finally` block sets state (e.g., `setLoading(false)`), it will retrigger `useEffect` before navigation completes. Use a ref guard (`redirectingRef.current = true`) and bail out of callbacks while redirecting.
