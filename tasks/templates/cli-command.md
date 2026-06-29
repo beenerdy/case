@@ -36,7 +36,7 @@ API endpoint: {e.g., GET /resources, POST /resources, GET /resources/:id}
 
 ## Checklist
 
-- [ ] Read playbook (`docs/playbooks/add-cli-command.md`) and architecture doc (`docs/architecture/cli.md`)
+- [ ] Read playbook (`docs/playbooks/add-cli-command.md`)
 - [ ] Create `src/commands/{command-name}.ts` following `organization.ts` pattern
 - [ ] Create `src/commands/{command-name}.spec.ts` with JSON mode tests
 - [ ] Register command in `src/bin.ts` via yargs + `registerSubcommand()`

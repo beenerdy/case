@@ -6,8 +6,7 @@ Step-by-step guides for recurring operations across WorkOS OSS repos. Each playb
 
 | Playbook                                          | Use When                                           | Task Template                          |
 | ------------------------------------------------- | -------------------------------------------------- | -------------------------------------- |
-| [Add CLI Command](add-cli-command.md)             | Adding a new resource command to the WorkOS CLI    | `tasks/templates/cli-command.md`       |
-| [Add AuthKit Framework](add-authkit-framework.md) | Creating a new AuthKit integration for a framework | `tasks/templates/authkit-framework.md` |
+| [Add CLI Command](add-cli-command.md)             | Adding a new resource command to a CLI repo        | `tasks/templates/cli-command.md`       |
 | [Add a Feature](add-feature.md)                   | Adding a new feature to any target repo            | —                                      |
 | [Fix a Bug](fix-bug.md)                           | Triaging and fixing a bug in any target repo       | `tasks/templates/bug-fix.md`           |
 | [Cross-Repo Update](cross-repo-update.md)         | Coordinated changes across multiple repos          | `tasks/templates/cross-repo-update.md` |
@@ -24,9 +23,7 @@ Step-by-step guides for recurring operations across WorkOS OSS repos. Each playb
 ## Related Docs
 
 - [Task File Format](../../tasks/README.md)
-- [Architecture: CLI](../architecture/cli.md)
-- [Architecture: AuthKit Framework Integrations](../architecture/authkit-framework.md)
-- [Architecture: AuthKit Session](../architecture/authkit-session.md)
+- [Architecture Docs](../architecture/README.md)
 - [Convention: Commits](../conventions/commits.md)
 - [Convention: Testing](../conventions/testing.md)
 - [Convention: Pull Requests](../conventions/pull-requests.md)

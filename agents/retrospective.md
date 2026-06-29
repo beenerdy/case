@@ -79,7 +79,7 @@ For each finding, classify where the fix belongs:
 
 | Signal                                  | Fix Location                                 | Example                                                                   |
 | --------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------- |
-| Agent followed wrong pattern            | `docs/architecture/`                         | "Add cookie-name configuration pattern to authkit-session.md"             |
+| Agent followed wrong pattern            | `docs/architecture/`                         | "Document the session-handling pattern in the repo's architecture doc"    |
 | Convention unclear or missing           | `docs/conventions/`                          | "Add ESM import rule for re-exports"                                      |
 | Recurring mistake across runs           | `docs/golden-principles.md`                  | "Add: always check env vars before hardcoding defaults"                   |
 | Playbook missing a step                 | `docs/playbooks/`                            | "Add 'check for custom config' step to fix-bug.md"                        |

@@ -1,6 +1,5 @@
 # Playbook: Add a CLI Resource Command
 
-> Reference: [docs/architecture/cli.md](../architecture/cli.md)
 > Target repo: `../cli/main/`
 
 ## Prerequisites
