@@ -59,9 +59,22 @@ export class PiRuntimeAdapter implements CaseAgentRuntime {
       timeout,
     });
 
+    // Wrap streamSimple with auth lookup — passing streamSimple directly skips
+    // the API key, producing a silent "No API key for provider" error.
+    const registry = this.registry;
+    const streamFn = async (m: Parameters<typeof streamSimple>[0], context: Parameters<typeof streamSimple>[1], opts: Parameters<typeof streamSimple>[2]) => {
+      const auth = await registry.getApiKeyAndHeaders(m);
+      if (!auth.ok) throw new Error(auth.error);
+      return streamSimple(m, context, {
+        ...opts,
+        apiKey: auth.apiKey,
+        headers: auth.headers ? { ...auth.headers, ...opts?.headers } : opts?.headers,
+      });
+    };
+
     const agent = new Agent({
       initialState: { systemPrompt, model, tools },
-      streamFn: streamSimple,
+      streamFn,
     });
     this.activeAgent = agent;
 
