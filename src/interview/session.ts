@@ -40,6 +40,7 @@ import type {
 import { basename, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getModelForAgent } from '../agent/config.js';
+import { linkUserTheme } from '../agent/pi-theme.js';
 import { loadSystemPrompt } from '../agent/prompt-loader.js';
 import { parseAgentResult } from '../util/parse-agent-result.js';
 import { parseInterviewFindings } from './findings.js';
@@ -86,10 +87,11 @@ export async function startInterviewSession(options: InterviewSessionOptions): P
     process.env.CASE_QUIET = '1';
   }
 
-  // Run pi fully isolated — no global settings, extensions, packages,
-  // statusline, or theme from the user's ~/.pi/agent. Just auth (needed
-  // for model access). PI_CODING_AGENT_DIR controls where pi reads
-  // config; pointing it at a temp dir gives us a clean slate.
+  // Run pi isolated — no global extensions, packages, or statusline from the
+  // user's ~/.pi/agent. Auth and theme are carried over: auth for model access,
+  // theme so the operator keeps a readable UI (pi's default is low contrast).
+  // PI_CODING_AGENT_DIR controls where pi reads config; pointing it at a temp
+  // dir gives us a clean slate.
   const realAgentDir = getAgentDir();
   const isolatedAgentDir = `${process.env.TMPDIR ?? '/tmp'}/case-interview-pi-${process.pid}`;
   process.env.PI_CODING_AGENT_DIR = isolatedAgentDir;
@@ -103,6 +105,7 @@ export async function startInterviewSession(options: InterviewSessionOptions): P
   if (existsSync(realAuth) && !existsSync(isolatedAuth)) {
     symlinkSync(realAuth, isolatedAuth);
   }
+  linkUserTheme(realAgentDir, isolatedAgentDir);
 
   const agentDir = getAgentDir();
   const authStorage = AuthStorage.create();
@@ -234,8 +237,7 @@ export async function startInterviewSession(options: InterviewSessionOptions): P
   const captured = winner;
   if (!captured.includes(AGENT_RESULT_END)) {
     process.stderr.write(
-      `\nInterview did not produce an AGENT_RESULT block.\n` +
-        `Falling back to mechanical-only onboarding.\n`,
+      `\nInterview did not produce an AGENT_RESULT block.\n` + `Falling back to mechanical-only onboarding.\n`,
     );
     return null;
   }

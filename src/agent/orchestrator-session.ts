@@ -22,6 +22,7 @@ import { createIssueTool } from './tools/issue-tool.js';
 import { createTaskTool } from './tools/task-tool.js';
 import { createBaselineTool } from './tools/baseline-tool.js';
 import { isEmbeddedPackageRoot } from '../paths.js';
+import { linkUserTheme } from './pi-theme.js';
 
 export interface OrchestratorSessionOptions {
   caseRoot: string;
@@ -36,8 +37,10 @@ export async function startOrchestratorSession(options: OrchestratorSessionOptio
     process.env.CASE_QUIET = '1';
   }
 
-  // Run pi fully isolated — no global settings, extensions, packages,
-  // statusline, or theme from the user's ~/.pi/agent config.
+  // Run pi isolated — no global extensions, packages, or statusline from the
+  // user's ~/.pi/agent config. Auth and theme are carried over: auth for model
+  // access, theme so the operator keeps a readable UI (pi's default is low
+  // contrast).
   const realAgentDir = getAgentDir();
   const isolatedAgentDir = `${process.env.TMPDIR ?? '/tmp'}/case-orchestrator-pi-${process.pid}`;
   process.env.PI_CODING_AGENT_DIR = isolatedAgentDir;
@@ -49,6 +52,7 @@ export async function startOrchestratorSession(options: OrchestratorSessionOptio
   if (existsSync(realAuth) && !existsSync(isolatedAuth)) {
     symlinkSync(realAuth, isolatedAuth);
   }
+  linkUserTheme(realAgentDir, isolatedAgentDir);
 
   const cwd = process.cwd();
   const agentDir = getAgentDir();
